@@ -1,25 +1,31 @@
 export default class InteiroMatematico {
-  private n: number;
+  private n!: number;
 
   public constructor(n: number) {
-    this.n = n;
+    this.setN(n);
   }
 
   public getN(): number {
     return this.n;
   }
 
-  public setN(): void {
-    this.n;
+  public setN(n: number): void {
+    this.n = this.modulo(n);
+  }
+
+  public modulo(n: number): number {
+    if (n < 0)
+      n = -n;
+
+    return n;
   }
 
   //Exercicio 2: Retorne uma cadeia de caracteres formatada com a tabuada de n.
   public tabuada(): string {
     let resultado: string = "";
 
-    for (let i = 1; i <= 10; i++) {
-      resultado += "S{this.n} x ${i} = ${this.n * i}\n";
-    }
+    for (let i = 0; i <= 10; i++)
+      resultado += this.n + " x " + i + " = " + (this.n * i) + "\n";
     return resultado;
   }
 
