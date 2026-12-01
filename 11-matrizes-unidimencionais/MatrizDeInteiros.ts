@@ -1,5 +1,5 @@
 export default class MatrizDeInteiros {
-    private m: number[] = 0;
+    private m: number[] = [];
     private readonly TAM: number = 15;
 
 
@@ -18,8 +18,11 @@ export default class MatrizDeInteiros {
     public somaDosElementos(): number {
         let soma: number = 0;
 
-        for (let i = 0; i < this.TAM; i++)
-            
+        for (let i = 0; i < this.TAM; i++) {
+          soma += this.m[i]!;
+        }
+
+        return soma;
     }
 
 }
