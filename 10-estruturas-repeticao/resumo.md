@@ -4,7 +4,7 @@
 
 ## Do que se trata
 
-É a continuação da lista E2, agora aplicando repetição a **problemas de matemática**. A lista inteira é **uma classe só**, a `InteiroMatematico`, que guarda um número inteiro *n*. O exercício 1 descreve a classe e os exercícios 2 a 25 são métodos dela. Por isso há uma pasta só: [`exerciseMathInteger/`](exerciseMathInteger/).
+É a continuação da lista E2, agora aplicando repetição a **problemas de matemática**. A lista inteira é **uma classe só**, a `InteiroMatematico`, que guarda um número inteiro *n*. O exercício 1 descreve a classe e os exercícios 2 a 25 são métodos dela. Por isso há uma pasta só: [`AllExercisesIntMath/`](AllExercisesIntMath/).
 
 ## Regras que valem para a lista toda
 
