@@ -1,2 +1,5 @@
-// Exercícios 1 a 15 (classe MatrizAleatoria)
-// Enunciado: ../lista-exercicios.md
+import MatrizAleatoria from "./MatrizAleatoria";
+
+let Matriz: MatrizAleatoria = new MatrizAleatoria(3, 3);
+
+console.log(Matriz.toString());
