@@ -1,5 +1,11 @@
 import MatrizAleatoria from "./MatrizAleatoria";
 
-let Matriz: MatrizAleatoria = new MatrizAleatoria(3, 3);
+let matriz: MatrizAleatoria = new MatrizAleatoria(3, 3);
+let outraMatriz: MatrizAleatoria = new MatrizAleatoria(3, 3);
 
-console.log(Matriz.toString());
+console.log(matriz.getMatriz());
+console.log("\n");
+console.log(outraMatriz.getMatriz());
+console.log("\n");
+
+console.log(matriz.somaCom(outraMatriz));

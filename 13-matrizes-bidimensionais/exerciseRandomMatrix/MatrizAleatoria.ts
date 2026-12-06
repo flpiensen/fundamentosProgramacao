@@ -1,222 +1,249 @@
 export default class MatrizAleatoria {
-  private matriz: number[][];
+  private m: number[][];
   private linhas: number;
   private colunas: number;
 
-  // Exercícios 1 e 2: Construtor e preenchimento aleatório (0 a 99)
-  constructor(l: number, c: number) {
+  // Exercícios 1 e 2
+  public constructor(l: number, c: number) {
     this.linhas = l;
     this.colunas = c;
-    this.matriz = [];
+    this.m = [];
 
-    for (let i = 0; i < l; i++) {
-      this.matriz[i] = [];
-      for (let j = 0; j < c; j++) {
-        this.matriz[i][j] = Math.floor(Math.random() * 100);
-      }
+    for (let i = 0; i < this.linhas; i++) {
+      let linha: number[] = [];
+
+      for (let j = 0; j < this.colunas; j++)
+        linha[j] = Math.floor(Math.random() * 100);   // 0 a 99
+
+      this.m[i] = linha;
     }
   }
 
-  // Método auxiliar para obter a matriz interna (útil para operações entre objetos)
   public getMatriz(): number[][] {
-    return this.matriz;
+    return this.m;
   }
 
-  // Exercício 3: Representação em texto da matriz
+  public getLinhas(): number {
+    return this.linhas;
+  }
+
+  public getColunas(): number {
+    return this.colunas;
+  }
+
+  public isQuadrada(): boolean {
+    return this.linhas == this.colunas;
+  }
+
+  // Exercício 3
   public toString(): string {
-    let resultado = "";
+    let aux: string = "";
+
     for (let i = 0; i < this.linhas; i++) {
-      for (let j = 0; j < this.colunas; j++) {
-        // padStart(2, '0') alinha números de 1 dígito para melhor visualização
-        resultado += this.matriz[i][j].toString().padStart(2, "0") + "\t";
-      }
-      resultado += "\n";
+      for (let j = 0; j < this.colunas; j++)
+        aux += this.m[i]![j] + "\t";
+
+      aux += "\n";
     }
-    return resultado;
+
+    return aux;
   }
 
-  // Exercício 4: Altera cada elemento para (linha + coluna)
+  // Exercício 4
   public somaLinhaColuna(): void {
-    for (let i = 0; i < this.linhas; i++) {
-      for (let j = 0; j < this.colunas; j++) {
-        this.matriz[i][j] = i + j;
-      }
-    }
+    for (let i = 0; i < this.linhas; i++)
+      for (let j = 0; j < this.colunas; j++)
+        this.m[i]![j] = i + j;
   }
 
-  // Exercícios 5 e 15: Sobrecarga de multiplicaPor (por escalar ou por outra matriz)
-  public multiplicaPor(n: number): void;
-  public multiplicaPor(N: number[][]): number[][];
-  public multiplicaPor(param: number | number[][]): void | number[][] {
-    // Caso 1 (Exercício 5): Multiplicação por escalar (altera a própria matriz)
-    if (typeof param === "number") {
-      for (let i = 0; i < this.linhas; i++) {
-        for (let j = 0; j < this.colunas; j++) {
-          this.matriz[i][j] *= param;
-        }
-      }
-      return;
-    }
-
-    // Caso 2 (Exercício 15): Multiplicação matricial M * N (retorna nova matriz)
-    const linhasN = param.length;
-    const colunasN = param[0]?.length || 0;
-
-    if (this.colunas !== linhasN) {
-      throw new Error(
-        `Multiplicação impossível: colunas de M (${this.colunas}) diferem das linhas de N (${linhasN}).`
-      );
-    }
-
-    const resultado: number[][] = [];
-    for (let i = 0; i < this.linhas; i++) {
-      resultado[i] = [];
-      for (let j = 0; j < colunasN; j++) {
-        let soma = 0;
-        for (let k = 0; k < this.colunas; k++) {
-          soma += this.matriz[i][k] * param[k][j];
-        }
-        resultado[i][j] = soma;
-      }
-    }
-    return resultado;
+  // Exercício 5
+  public multiplicaPor(n: number): void {
+    for (let i = 0; i < this.linhas; i++)
+      for (let j = 0; j < this.colunas; j++)
+        this.m[i]![j] = this.m[i]![j]! * n;
   }
 
-  // Exercício 6: Soma M + N
-  public somaCom(N: number[][]): number[][] {
-    if (this.linhas !== N.length || this.colunas !== N[0]?.length) {
-      throw new Error("As matrizes devem ter a mesma ordem para serem somadas.");
+  // Exercício 6
+  public somaCom(n: MatrizAleatoria): number[][] {
+    if (this.linhas != n.getLinhas() || this.colunas != n.getColunas())
+      return [];   // Matriz vazia como indicativo de erro
+
+    let outra: number[][] = n.getMatriz();
+    let soma: number[][] = [];
+
+    for (let i = 0; i < this.linhas; i++) {
+      let linha: number[] = [];
+
+      for (let j = 0; j < this.colunas; j++)
+        linha[j] = this.m[i]![j]! + outra[i]![j]!;
+
+      soma[i] = linha;
     }
 
-    const resultado: number[][] = [];
-    for (let i = 0; i < this.linhas; i++) {
-      resultado[i] = [];
-      for (let j = 0; j < this.colunas; j++) {
-        resultado[i][j] = this.matriz[i][j] + N[i][j];
-      }
-    }
-    return resultado;
+    return soma;
   }
 
-  // Exercício 7: Matriz binária (0 para pares, 1 para ímpares)
+  // Exercício 7
   public binaria(): number[][] {
-    const resultado: number[][] = [];
+    let binaria: number[][] = [];
+
     for (let i = 0; i < this.linhas; i++) {
-      resultado[i] = [];
-      for (let j = 0; j < this.colunas; j++) {
-        resultado[i][j] = this.matriz[i][j] % 2 === 0 ? 0 : 1;
-      }
+      let linha: number[] = [];
+
+      for (let j = 0; j < this.colunas; j++)
+        if (this.m[i]![j]! % 2 == 0)
+          linha[j] = 0;
+        else
+          linha[j] = 1;
+
+      binaria[i] = linha;
     }
-    return resultado;
+
+    return binaria;
   }
 
-  // Exercício 8: Diagonal principal (evitando laço duplo desnecessário O(n²))
+  // Exercício 8
   public diagonalPrincipal(): number[] {
-    if (this.linhas !== this.colunas) {
-      throw new Error("A matriz precisa ser quadrada para ter diagonal principal.");
-    }
+    let diagonal: number[] = [];
 
-    const diagonal: number[] = [];
-    for (let i = 0; i < this.linhas; i++) {
-      diagonal.push(this.matriz[i][i]);
-    }
+    if (!this.isQuadrada())
+      return diagonal;   // Matriz vazia como indicativo de erro
+
+    for (let i = 0; i < this.linhas; i++)
+      diagonal.push(this.m[i]![i]!);
+      // Um laço só: na diagonal principal, linha e coluna são iguais.
+
     return diagonal;
   }
 
-  // Exercício 9: Diagonal secundária (O(n))
+  // Exercício 9
   public diagonalSecundaria(): number[] {
-    if (this.linhas !== this.colunas) {
-      throw new Error("A matriz precisa ser quadrada para ter diagonal secundária.");
-    }
+    let diagonal: number[] = [];
 
-    const diagonal: number[] = [];
-    for (let i = 0; i < this.linhas; i++) {
-      diagonal.push(this.matriz[i][this.colunas - 1 - i]);
-    }
+    if (!this.isQuadrada())
+      return diagonal;
+
+    for (let i = 0; i < this.linhas; i++)
+      diagonal.push(this.m[i]![this.colunas - 1 - i]!);
+
     return diagonal;
   }
 
-  // Exercício 10: Triângulo superior da diagonal principal (j > i)
+  // Exercício 10
   public trianguloSuperiorPrincipal(): string {
-    let resultado = "";
+    let aux: string = "";
+
     for (let i = 0; i < this.linhas; i++) {
-      for (let j = 0; j < this.colunas; j++) {
-        if (j > i) {
-          resultado += this.matriz[i][j].toString().padStart(2, "0") + "\t";
-        } else {
-          resultado += "--\t";
-        }
-      }
-      resultado += "\n";
+      for (let j = 0; j < this.colunas; j++)
+        if (j > i)
+          aux += this.m[i]![j] + "\t";
+        else
+          aux += "\t";
+
+      aux += "\n";
     }
-    return resultado;
+
+    return aux;
   }
 
-  // Exercício 11: Triângulo inferior da diagonal principal (i > j)
+  // Exercício 11
   public trianguloInferiorPrincipal(): string {
-    let resultado = "";
+    let aux: string = "";
+
     for (let i = 0; i < this.linhas; i++) {
-      for (let j = 0; j < this.colunas; j++) {
-        if (i > j) {
-          resultado += this.matriz[i][j].toString().padStart(2, "0") + "\t";
-        } else {
-          resultado += "--\t";
-        }
-      }
-      resultado += "\n";
+      for (let j = 0; j < this.colunas; j++)
+        if (j < i)
+          aux += this.m[i]![j] + "\t";
+        else
+          aux += "\t";
+
+      aux += "\n";
     }
-    return resultado;
+
+    return aux;
   }
 
-  // Exercício 12: Triângulo superior da diagonal secundária (i + j < ordem - 1)
+  // Exercício 12
   public trianguloSuperiorSecundaria(): string {
-    if (this.linhas !== this.colunas) {
-      throw new Error("A matriz precisa ser quadrada.");
+    let aux: string = "";
+
+    if (!this.isQuadrada())
+      return aux;
+
+    for (let i = 0; i < this.linhas; i++) {
+      for (let j = 0; j < this.colunas; j++)
+        if (i + j < this.linhas - 1)
+          aux += this.m[i]![j] + "\t";
+        else
+          aux += "\t";
+
+      aux += "\n";
     }
 
-    let resultado = "";
-    for (let i = 0; i < this.linhas; i++) {
-      for (let j = 0; j < this.colunas; j++) {
-        if (i + j < this.linhas - 1) {
-          resultado += this.matriz[i][j].toString().padStart(2, "0") + "\t";
-        } else {
-          resultado += "--\t";
-        }
-      }
-      resultado += "\n";
-    }
-    return resultado;
+    return aux;
   }
 
-  // Exercício 13: Triângulo inferior da diagonal secundária (i + j > ordem - 1)
+  // Exercício 13
   public trianguloInferiorSecundaria(): string {
-    if (this.linhas !== this.colunas) {
-      throw new Error("A matriz precisa ser quadrada.");
+    let aux: string = "";
+
+    if (!this.isQuadrada())
+      return aux;
+
+    for (let i = 0; i < this.linhas; i++) {
+      for (let j = 0; j < this.colunas; j++)
+        if (i + j > this.linhas - 1)
+          aux += this.m[i]![j] + "\t";
+        else
+          aux += "\t";
+
+      aux += "\n";
     }
 
-    let resultado = "";
-    for (let i = 0; i < this.linhas; i++) {
-      for (let j = 0; j < this.colunas; j++) {
-        if (i + j > this.linhas - 1) {
-          resultado += this.matriz[i][j].toString().padStart(2, "0") + "\t";
-        } else {
-          resultado += "--\t";
-        }
-      }
-      resultado += "\n";
-    }
-    return resultado;
+    return aux;
   }
 
-  // Exercício 14: Matriz transposta (M^T)
+  // Exercício 14
   public transposta(): number[][] {
-    const resultado: number[][] = [];
+    let transposta: number[][] = [];
+
     for (let j = 0; j < this.colunas; j++) {
-      resultado[j] = [];
-      for (let i = 0; i < this.linhas; i++) {
-        resultado[j][i] = this.matriz[i][j];
-      }
+      let linha: number[] = [];
+
+      for (let i = 0; i < this.linhas; i++)
+        linha[i] = this.m[i]![j]!;
+
+      transposta[j] = linha;
     }
-    return resultado;
+
+    return transposta;
+  }
+
+  // Exercício 15
+  // Não dá para ter dois métodos multiplicaPor() com o mesmo nome em TypeScript,
+  // como em Java. Por isso, este ganhou outro nome.
+  public multiplicaPorMatriz(n: MatrizAleatoria): number[][] {
+    if (this.colunas != n.getLinhas())
+      return [];   // M * N só existe se colunas de M == linhas de N
+
+    let outra: number[][] = n.getMatriz();
+    let produto: number[][] = [];
+
+    for (let i = 0; i < this.linhas; i++) {
+      let linha: number[] = [];
+
+      for (let j = 0; j < n.getColunas(); j++) {
+        let soma: number = 0;
+
+        for (let k = 0; k < this.colunas; k++)
+          soma += this.m[i]![k]! * outra[k]![j]!;
+
+        linha[j] = soma;
+      }
+
+      produto[i] = linha;
+    }
+
+    return produto;
   }
 }
